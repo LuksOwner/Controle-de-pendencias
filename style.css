@@ -1,0 +1,105 @@
+/* Aparência geral da página */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #071c3d;
+  color: #10233f;
+}
+
+.container {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 28px;
+  background: #f4f8fc;
+  border-radius: 16px;
+}
+
+h1 { margin: 0; color: #071c3d; }
+.subtitulo { color: #52657c; }
+
+/* Cartões de totais */
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.cartao {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.cartao strong { display: block; font-size: 28px; color: #0aa79b; }
+.cartao span { color: #52657c; font-size: 14px; }
+
+/* Formulário e filtros */
+form, .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input, select, button {
+  padding: 10px 12px;
+  border: 1px solid #c8d5e3;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background: #0aa79b;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #07877d; }
+
+/* Tabela */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th {
+  background: #0a2a5e;
+  color: white;
+  text-align: left;
+  padding: 12px;
+}
+
+td { padding: 12px; border-top: 1px solid #e3ebf4; }
+
+/* Etiquetas de status */
+.status {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-concluido { background: #d7f5e8; color: #08745d; }
+.status-andamento { background: #dceeff; color: #175a9c; }
+.status-pendente { background: #fff0cf; color: #8a5b00; }
+.status-atrasado { background: #ffdede; color: #a51f1f; }
+
+.excluir { background: #eef3f8; color: #a51f1f; padding: 6px 10px; }
+.rodape { color: #52657c; font-size: 14px; }
+
+/* Ajuste para celular */
+@media (max-width: 700px) {
+  .cartoes { grid-template-columns: repeat(2, 1fr); }
+  .container { margin: 12px; padding: 16px; }
+  table { font-size: 14px; }
+}

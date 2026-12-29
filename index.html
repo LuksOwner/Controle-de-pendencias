@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Pendências</title>
+  <!-- O CSS é o arquivo que cuida da aparência da página -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Controle de Pendências</h1>
+    </h1>
+    <p class="subtitulo">Controle simples de atividades, responsáveis, prazos e status.</p>
+
+    <!-- Cartões com os totais. Os números são preenchidos pelo JavaScript -->
+    <section class="cartoes">
+      <div class="cartao"><strong id="total-concluido">0</strong><span>Concluído</span></div>
+      <div class="cartao"><strong id="total-andamento">0</strong><span>Em andamento</span></div>
+      <div class="cartao"><strong id="total-pendente">0</strong><span>Pendente</span></div>
+      <div class="cartao"><strong id="total-atrasado">0</strong><span>Atrasado</span></div>
+    </section>
+
+    <!-- Formulário para adicionar uma atividade nova -->
+    <form id="formulario">
+      <input id="atividade" type="text" placeholder="Atividade" required>
+      <input id="responsavel" type="text" placeholder="Responsável" required>
+      <input id="prazo" type="date" required>
+      <select id="status">
+        <option value="Pendente">Pendente</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Concluído">Concluído</option>
+      </select>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- Busca e filtro por status -->
+    <div class="filtros">
+      <input id="busca" type="text" placeholder="Buscar atividade ou responsável">
+      <select id="filtro-status">
+        <option value="Todos">Todos os status</option>
+        <option value="Pendente">Pendente</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Concluído">Concluído</option>
+        <option value="Atrasado">Atrasado</option>
+      </select>
+    </div>
+
+    <!-- A tabela. As linhas são criadas pelo JavaScript -->
+    <table>
+      <thead>
+        <tr>
+          <th>Atividade</th>
+          <th>Responsável</th>
+          <th>Prazo</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista"></tbody>
+    </table>
+
+    <p class="rodape">Atualizado em: <span id="atualizado"></span></p>
+  </main>
+
+  <!-- O JavaScript é o arquivo que faz a página funcionar -->
+  <script src="app.js"></script>
+</body>
+</html>
